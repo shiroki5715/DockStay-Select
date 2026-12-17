@@ -6,7 +6,7 @@
 
 **無料・ソース配布のプレビュー版**。macOS 13以降、下配置のDockに対応。アプリの表示言語は日本語です。
 
-**外部モニターをメイン画面にしたまま、DockはMacBookに置いておきたい。** DockStay Selectは、そんなときに標準Dockがほかの画面へ移るのを防ぐメニューバーアプリです。
+**外部モニターをメイン画面にしたまま、DockはMacBookに置いておきたい。** DockStay Selectは、そんなときに標準Dockがほかの画面へ移るのを抑えるメニューバーアプリです。
 
 ![右画面の下端にポインタを移動しても、Dockは選択した左画面に残る例](docs/displays.svg)
 
@@ -14,7 +14,7 @@
 
 ## 固定の仕組み
 
-ほかの画面の下端1ポイントでマウスの移動イベント（`mouseMoved`）だけを抑えます。下に別の画面が続く部分は対象外なので、上下の画面を行き来できます。クリック、ドラッグ、スクロール、キー入力は処理しません。
+固定中はほかの画面の露出した下端1ポイントでマウスの移動イベント（`mouseMoved`）だけを抑えます。下に別の画面が続く部分は対象外なので、上下の画面を行き来できます。クリック、ドラッグ、スクロール、キー入力は処理しません。
 
 既存のDockStayとは別アプリです。`/Applications/DockStay.app`、旧版の設定・ログイン項目を変更しません。旧版が起動している間はSelect側が固定を休止し、旧版終了後に再評価します。ほかのDock固定アプリも停止して試してください。
 
@@ -24,7 +24,9 @@
 
 ## ビルドと導入
 
-macOS 13以降とCommand Line Toolsが必要です。
+現在公開しているのはソースのみです。Apple Silicon用の自己署名・未公証のテストDMGはローカルで作成済みです。すでにテストDMGがある場合は、以下のビルド手順を省き、[画像付きの導入ガイド](docs/install/INSTALL.ja.md)を参照してください。
+
+ソースからの導入にはmacOS 13以降とCommand Line Toolsが必要です。
 
 ```sh
 scripts/test.sh
@@ -41,6 +43,8 @@ open "/Applications/DockStay Select.app"
 2. Selectを開き、システム設定のアクセシビリティで `/Applications/DockStay Select.app` を許可します。旧版の許可とは別です。
 3. 「状態を再確認」を押し、「固定先モニター」で画面を選びます。初期選択は内蔵画面です。
 4. 案内が出たら選択した画面の露出した下端へマウスを動かし、「固定中」を確認します。
+
+選択画面が1台だけ接続されているときは「のみ接続中」と表示され、入力監視は停止します。
 
 選択画面は保存されます。切断・識別不能・ミラーリングなどでは固定を休止し、別画面へ勝手に切り替えません。固定を止めるときは「DockStay Selectを終了」を使います。
 
@@ -69,7 +73,9 @@ CLIでもSelectだけを操作できます。
 
 削除する場合は登録解除の成功後に終了し、Selectアプリをゴミ箱へ移動します。必要ならアクセシビリティのSelect項目と `~/Library/Application Support/DockStaySelect` も削除できます。旧DockStayの項目は削除しません。
 
-Apple Siliconで `scripts/package.sh` を実行するとテスト用DMGを作成します。受け取り側の手順は [docs/TESTING.txt](docs/TESTING.txt) を参照してください。
+## テスト用DMGの作成
+
+Apple Siliconで `scripts/package.sh` を実行すると、`.build/` にアプリと[説明書](docs/TESTING.txt)を収めたテスト用DMGを作成します。インストールや公開は行いません。署名の整合性を確認できても、Gatekeeperが起動を許可するとは限りません。[build 7の検証結果](docs/VERIFICATION.md#build-7)を参照してください。
 
 ## 制限と検証
 

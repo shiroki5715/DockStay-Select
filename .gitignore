@@ -4,3 +4,15 @@
 *.pfx
 *.key
 .env
+
+# Local build products and private working files
+*.dmg
+*.app/
+*.dSYM/
+.local/
+
+# Local credentials and signing material
+.env.*
+!.env.example
+*.pem
+*.keychain-db

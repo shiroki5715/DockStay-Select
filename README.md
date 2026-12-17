@@ -4,13 +4,13 @@
 
 English · [日本語](README.ja.md)
 
-Keep the macOS Dock on the display you choose, even when you reach the bottom of another screen.
+Keep your external monitor as the main display and your Dock on your MacBook.
 
 **Free source preview** · macOS 13+ · Bottom Dock only · Japanese interface
 
 ![The pointer reaches the bottom of the right display while the Dock stays on the left.](docs/displays.svg)
 
-**Keep your external monitor as the main display and your Dock on your MacBook.** Choose either screen from the menu bar, then bring the Dock there once.
+Choose a built-in or external display in DockStay Select’s settings. Move your pointer to its bottom edge to bring the standard macOS Dock there.
 
 DockStay Select never moves your pointer or changes your main display, Spaces or screen layout. If the selected screen disconnects, protection pauses and your choice is saved. If the Dock moves, bring it back manually.
 
@@ -18,11 +18,15 @@ DockStay Select never moves your pointer or changes your main display, Spaces or
 
 With Accessibility permission, the app checks where the Dock is and filters mouse movement along the exposed bottom **one point** of other screens. You can still cross a shared edge between vertically stacked displays. Hover effects on that narrow strip can be affected. Clicks, drags, scrolling and keystrokes are not filtered.
 
+Select listens for mouse movement without continuously polling the Dock’s location. A move can go unnoticed until the next check.
+
 Display preferences and the selected display identifier stay on your Mac. The app does not save pointer paths, send analytics or make network requests. See [the event handler](Sources/App.swift) and [edge calculations](Sources/Geometry.swift).
 
 ## Build from source
 
-You need Xcode Command Line Tools and a persistent code signing identity. This preview has no notarized download. To run the tests alone, use `scripts/test.sh`.
+Only source code is public. The self-signed, unnotarized Apple silicon test DMG is a local build. If you already have a test image, follow the [illustrated DMG guide](docs/install/INSTALL.en.md) and skip the build steps.
+
+You need Xcode Command Line Tools and a persistent code signing identity. To run the tests alone, use `scripts/test.sh`.
 
 In Keychain Access, choose Certificate Assistant → Create a Certificate. Name it `DockStay Local Signing`, choose **Self Signed Root** and **Code Signing**, and keep the private key on your Mac. Alternatively, set `DOCKSTAY_SIGNING_IDENTITY` to your existing signing identity. Keep using the same identity for updates.
 
@@ -41,6 +45,8 @@ open "/Applications/DockStay Select.app"
 3. Click **状態を再確認** (Check again), then choose **固定先モニター** (Target display). The initial choice is the built-in display.
 4. Move the pointer to the exposed bottom edge of that display until the Dock appears. Look for **固定中** (Active).
 
+With only the selected display connected, **のみ接続中** means there is no other screen to guard. Mouse filtering is off.
+
 A dim icon means paused. Orange means action is needed and red means an error. The icon reflects the last check. If the Dock moves, bring it back manually and check again. Mirroring, an unidentified display or an unknown Dock position can pause protection. Reopen the app from Finder to recover hidden controls.
 
 ## Update or remove
@@ -50,6 +56,10 @@ For updates, rebuild and run `scripts/install.sh --update`. For a change of sign
 **ログイン時に起動** (Launch at login) is off by default. Turning it off leaves the app running. **DockStay Selectを終了** (Quit) stops filtering without changing that preference.
 
 To uninstall, disable launch at login, quit, then move DockStay Select from Applications to the Trash. You can also remove its Accessibility entry and `~/Library/Application Support/DockStaySelect`. Leave the original DockStay intact.
+
+## Test package
+
+On Apple silicon, run `scripts/package.sh` to build a test DMG in `.build/`. This does not install or publish it. Local signature verification does not guarantee Gatekeeper acceptance. See the [build 7 verification notes](docs/VERIFICATION.md#build-7).
 
 ## Feedback
 
