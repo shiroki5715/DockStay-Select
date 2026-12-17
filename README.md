@@ -6,7 +6,11 @@ English · [日本語](README.ja.md)
 
 Keep your external monitor as the main display and your Dock on your MacBook.
 
-**Free source preview** · macOS 13+ · Bottom Dock only · Japanese interface
+**Free · MIT license** · macOS 13+ · Bottom Dock only · Japanese interface
+
+**[Download Beta 1 for Apple silicon](https://github.com/shiroki5715/DockStay-Select/releases/tag/v0.1.0-beta.1)** · [Illustrated installation guide](docs/install/INSTALL.en.md)
+
+Under **Assets**, choose `DockStaySelect-0.1.0-beta.1-arm64.dmg`. This beta is self-signed and has not been notarized by Apple. macOS may block it. Read the guide before granting Accessibility access. If you already have Select installed, avoid overwriting it.
 
 ![The pointer reaches the bottom of the right display while the Dock stays on the left.](docs/displays.svg)
 
@@ -23,8 +27,6 @@ Select listens for mouse movement without continuously polling the Dock’s loca
 Display preferences and the selected display identifier stay on your Mac. The app does not save pointer paths, send analytics or make network requests. See [the event handler](Sources/App.swift) and [edge calculations](Sources/Geometry.swift).
 
 ## Build from source
-
-Only source code is public. The self-signed, unnotarized Apple silicon test DMG is a local build. If you already have a test image, follow the [illustrated DMG guide](docs/install/INSTALL.en.md) and skip the build steps.
 
 You need Xcode Command Line Tools and a persistent code signing identity. To run the tests alone, use `scripts/test.sh`.
 

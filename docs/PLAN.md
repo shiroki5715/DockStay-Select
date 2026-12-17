@@ -59,7 +59,7 @@ Finderからの起動は設定を表示し、ログイン起動と更新後の `
 
 macOS 13以降を対象にローカルビルドする。固定した自己署名を使い、証明書不在ならビルドを失敗させる。公証・有料Developer IDを必須としない。ビルド成果物とパッケージはSelectとして命名する。
 
-Apple Silicon向けのテストDMGは `scripts/package.sh` で作成する。現行の配布範囲はソースのみ。アプリの署名検証、ディスクイメージの整合性、Gatekeeperの判定、別のMacでの初回起動はそれぞれ分けて記録する。初回導入は[日本語](install/INSTALL.ja.md)・[英語](install/INSTALL.en.md)のガイド、同梱文は[TESTING.txt](TESTING.txt)を参照。
+Apple Silicon向けのテストDMGは `scripts/package.sh` で作成する。[Beta 1](https://github.com/shiroki5715/DockStay-Select/releases/tag/v0.1.0-beta.1)では、署名済みアプリにMITライセンスと日英の画像付きHTMLガイドを添えて再梱包し、DMGとSHA256SUMSをGitHub Releasesで配布する。アプリの署名検証、ディスクイメージの整合性、Gatekeeperの判定、別のMacでの初回起動はそれぞれ分けて記録する。初回導入は[日本語](install/INSTALL.ja.md)・[英語](install/INSTALL.en.md)のガイド、同梱文は[TESTING.txt](TESTING.txt)を参照。
 
 installerはSelectだけを対象に、新旧署名を検証してから登録解除・停止・退避・置換を行う。元の自動起動状態と稼働状態をそれぞれ復元する。失敗時は新版停止を確認して旧Selectの復元を試み、停止不能なら上書きしない。旧DockStayのLaunchAgent移行経路・再登録fallbackは持ち込まない。`--migrate` はSelectで意図した署名変更にだけ使用する。
 

@@ -4,7 +4,7 @@ build 6以前のコミットIDは開発用リポジトリを参照する。公�
 
 ## build 7
 
-2026-12-17、0.1 build 7。テスト用DMGの作成と現用プロセスの負荷測定は別々に実施した。バイナリは未公開。
+2026-12-17、0.1 build 7。テスト用DMGの作成と現用プロセスの負荷測定は別々に実施した。[Beta 1](https://github.com/shiroki5715/DockStay-Select/releases/tag/v0.1.0-beta.1)をGitHubのプレリリースとして公開した。
 
 ### テスト用DMG
 
@@ -13,6 +13,16 @@ build 6以前のコミットIDは開発用リポジトリを参照する。公�
 - アプリの `codesign --verify --deep --strict` は成功。自己署名・未公証で、このMacの `spctl -a -t execute` は **rejected**。受取側でのダウンロード、初回起動、アクセシビリティ許可は未検証。
 - 「はじめに.txt」の更新後に同じbuild 7で再作成し、378項目、DMG検証、アプリ署名、Applicationsリンク、説明書と `docs/TESTING.txt` の一致を再確認した。Gatekeeperの判定は引き続き **rejected**。アプリ本体のソースに変更はない。
 - 再作成したローカル検証用の `DockStaySelect-0.1-7-arm64-test-20261217T090226Z.dmg` のSHA-256は `42e0ac4e626dcd2c96cb20e9c46a3341975cbef3a6ab0d6e162afdadf7960689`。同じビルド番号でも作成ごとにハッシュは変わる。
+
+### 公開用DMG
+
+タグ `v0.1.0-beta.1` は `a4db19e` を参照する。テスト用DMGのアプリをそのまま使い、MITライセンスと日英の画像付きHTMLガイドを追加した。実行ファイルの一致、署名、読み取り専用マウント、同梱内容を確認した。自己署名・未公証で、Gatekeeperの評価は引き続き **rejected**。別のMacでの初回起動は未検証。
+
+公開後に認証なしでDMGとSHA256SUMSをダウンロードし、手元の配布物との一致とハッシュ照合を確認した。
+
+```text
+8644859c8f69335a1445eef79935d0e50592b2c859b7f1366d2bd27087aa595f  DockStaySelect-0.1.0-beta.1-arm64.dmg
+```
 
 ### 現用アプリの短時間測定
 
