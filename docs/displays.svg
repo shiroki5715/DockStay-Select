@@ -1,0 +1,38 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="880" height="280">
+  <title>The Dock stays on the selected left screen as the pointer reaches the bottom of the right screen</title>
+  <defs>
+    <linearGradient id="blue" x2="1" y2="1">
+      <stop stop-color="#173f9b"/><stop offset="1" stop-color="#38aff8"/>
+    </linearGradient>
+    <linearGradient id="slate" x2="1" y2="1">
+      <stop stop-color="#283556"/><stop offset="1" stop-color="#7f92bf"/>
+    </linearGradient>
+    <g id="monitor">
+      <path fill="#93a3ba" d="M-27 210h54l5 32h-64z"/>
+      <rect x="-65" y="240" width="130" height="7" rx="3.5" fill="#657790"/>
+      <rect x="-191" y="26" width="382" height="198" rx="13" fill="#111c32"/>
+      <rect x="-184" y="33" width="368" height="184" rx="7"/>
+      <path fill="#fff" opacity=".12" d="M-184 152Q-62 193 28 111T184 79V210Q184 217 177 217H-177Q-184 217-184 210Z"/>
+    </g>
+  </defs>
+  <rect width="880" height="280" rx="20" fill="#edf3fb"/>
+  <use xlink:href="#monitor" x="232" fill="url(#blue)"/>
+  <use xlink:href="#monitor" x="648" fill="url(#slate)"/>
+  <g fill="#fff">
+    <path d="M232 152C226 142 201 118 201 99a31 31 0 0 1 62 0c0 19-25 43-31 53Z"/>
+    <circle cx="232" cy="99" r="13" fill="#2066c9"/>
+    <rect x="128" y="175" width="208" height="36" rx="11" opacity=".64"/>
+  </g>
+  <g transform="translate(135 181)">
+    <rect width="24" height="24" rx="6" fill="#087fe9"/>
+    <rect x="32" width="24" height="24" rx="6" fill="#ff6960"/>
+    <rect x="64" width="24" height="24" rx="6" fill="#fff"/>
+    <rect x="96" width="24" height="24" rx="6" fill="#23bb83"/>
+    <rect x="128" width="24" height="24" rx="6" fill="#805cde"/>
+    <path d="M161 0v24" stroke="#557396"/>
+    <rect x="170" width="24" height="24" rx="6" fill="#f8fbff"/>
+  </g>
+  <path d="M464 215H832" stroke="#71e8ff" stroke-width="4"/>
+  <path d="M648 214V106" stroke="white" stroke-width="3" stroke-dasharray="5 7" opacity=".8"/>
+  <path d="M648 214l-10-40 12 8 11-15 8 6-11 15 12 7Z" fill="#111c32" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+</svg>

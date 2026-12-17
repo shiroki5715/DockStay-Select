@@ -8,7 +8,11 @@ Keep the macOS Dock on the display you choose, even when you reach the bottom of
 
 **Free source preview** · macOS 13+ · Bottom Dock only · Japanese interface
 
-Choose a display from the menu bar and bring the Dock there once. DockStay Select leaves your main display, Spaces, screen arrangement and pointer position alone. If you unplug the display, protection pauses. It never picks a replacement for you.
+![The pointer reaches the bottom of the right display while the Dock stays on the left.](docs/displays.svg)
+
+**Keep your external monitor as the main display and your Dock on your MacBook.** Choose either screen from the menu bar, then bring the Dock there once.
+
+DockStay Select never moves your pointer or changes your main display, Spaces or screen layout. If the selected screen disconnects, protection pauses and your choice is saved. If the Dock moves, bring it back manually.
 
 ## How it works
 
